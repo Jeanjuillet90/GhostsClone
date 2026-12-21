@@ -19,7 +19,7 @@ android.allow_backup = True
 android.copy_libs = 1 android.build_tools_version = 35.0.0
 android.skip_update = True
 android.accept_sdk_license = True android.skip_update = True
-android.accept_sdk_license = True
+
 
 [buildozer]
 log_level = 2
