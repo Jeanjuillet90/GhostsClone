@@ -1,0 +1,20 @@
+name: Download SlipNet ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download SlipNet
+        run: |
+          wget -O slipnet.zip https://github.com/anonvector/SlipNet/archive/refs/heads/main.zip
+          ls -lh slipnet.zip
+          tail -c 100 slipnet.zip | xxd | grep "504b 0506" || echo "ZIP incomplete"
+
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: slipnet-source
+          path: slipnet.zip
