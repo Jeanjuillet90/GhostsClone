@@ -12,12 +12,13 @@ requirements = python3,kivy,pyjnius,android
 
 android.permissions = INTERNET, ACCESS_NETWORK_STATE, BIND_VPN_SERVICE, FOREGROUND_SERVICE
 android.minapi = 24
+android.ndk_api = 24
 android.archs = arm64-v8a
 android.allow_backup = True
 android.copy_libs = 1
 android.ndk = 28c
+p4a.branch = v2024.01.21
 android.api = 36
-p4a.branch = develop
 android.build_tools_version = 35.0.0
 android.skip_update = True
 android.accept_sdk_license = True
