@@ -24,19 +24,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.33
 
-      - name: Copy runner build-tools to Buildozer SDK dir
+      - name: Copy runner Android SDK to Buildozer dir
         run: |
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/build-tools"
-          ls "$ANDROID_HOME/build-tools/"
-          if [ -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
-            VERSION="35.0.0"
-          else
-            VERSION=$(ls "$ANDROID_HOME/build-tools/" | head -1)
+          rm -rf "$SDK_DIR"
+          mkdir -p "$SDK_DIR"
+          cp -r "$ANDROID_HOME/"* "$SDK_DIR/"
+          # Crée le lien attendu par Buildozer (tools -> cmdline-tools/latest)
+          if [ ! -d "$SDK_DIR/tools" ] && [ -d "$SDK_DIR/cmdline-tools/latest" ]; then
+            ln -s "$SDK_DIR/cmdline-tools/latest" "$SDK_DIR/tools"
           fi
-          cp -r "$ANDROID_HOME/build-tools/$VERSION" "$SDK_DIR/build-tools/35.0.0"
-          chmod +x "$SDK_DIR/build-tools/35.0.0/aidl"
-          ls -la "$SDK_DIR/build-tools/35.0.0/aidl"
+          ls -la "$SDK_DIR"
+          echo "--- build-tools ---"
+          ls "$SDK_DIR/build-tools/"
+          echo "--- sdkmanager ---"
+          ls -la "$SDK_DIR/tools/bin/sdkmanager"
 
       - name: Build with Buildozer
         run: buildozer -v android debug
