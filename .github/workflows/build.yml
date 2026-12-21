@@ -30,9 +30,12 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libtinfo6
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf automake libtool pkg-config gettext zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev libtinfo6
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.33
+
+      - name: Clean build cache
+        run: rm -rf .buildozer
 
       - name: Copy runner Android SDK to Buildozer dir
         run: |
@@ -44,7 +47,6 @@ jobs:
               ln -s "$SDK_DIR/cmdline-tools/latest" "$SDK_DIR/tools"
             fi
           fi
-          ls -la "$SDK_DIR/build-tools/"
 
       - name: Build with Buildozer
         run: buildozer -v android debug
