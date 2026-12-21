@@ -8,7 +8,7 @@ version = 1.9.9
 
 source.include_patterns = bin/*
 
-requirements = python3,kivy,pyjnius,android,libffi==3.4.4
+requirements = python3,kivy,pyjnius,android
 
 android.permissions = INTERNET, ACCESS_NETWORK_STATE, BIND_VPN_SERVICE, FOREGROUND_SERVICE
 android.minapi = 24
