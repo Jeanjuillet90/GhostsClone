@@ -11,12 +11,12 @@ source.include_patterns = bin/*
 requirements = python3,kivy,pyjnius,android
 
 android.permissions = INTERNET, ACCESS_NETWORK_STATE, BIND_VPN_SERVICE, FOREGROUND_SERVICE
-android.api = 33
 android.minapi = 24
 android.archs = arm64-v8a
 android.allow_backup = True
 android.copy_libs = 1
-android.ndk = 28c
+android.ndk = 29
+android.api = 36
 p4a.branch = develop
 android.build_tools_version = 35.0.0
 android.skip_update = True
